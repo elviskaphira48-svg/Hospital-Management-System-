@@ -1,0 +1,276 @@
+:root {
+    --ink: #17302f;
+    --teal: #0e5a57;
+    --mint: #e3efec;
+    --paper: #f6f8f7;
+    --line: #cfdcd9;
+    --warn: #a4381f;
+    --ok: #1c6b3a
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font: 16px/1.5 "Segoe UI",
+        system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    display: flex;
+    min-height: 100vh
+}
+
+.side {
+    width: 210px;
+    background:
+        var(--teal);
+    color: #fff;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0
+}
+
+.brand {
+    font-size: 1.35rem;
+    font-weight: 700;
+    padding: 0 20px 20px;
+    line-height: 1.15
+}
+
+.side a {
+    color: #d6ebe8;
+    text-decoration: none;
+    padding: 10px 20px
+}
+
+.side a.on,
+.side a:hover {
+    background: #fff;
+    color: var(--teal)
+}
+
+.who {
+    margin-top: auto;
+    padding: 16px 20px 0;
+    font-size: .85rem;
+    color: #cfe5e2
+}
+
+.who a {
+    padding: 0;
+    text-decoration: underline;
+    display: inline;
+    background: none !important;
+    color: #fff !important
+}
+
+main {
+    flex: 1;
+    padding: 24px;
+    min-width: 0;
+    max-width: 1100px
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 1.7rem
+}
+
+h2 {
+    margin: 28px 0 10px;
+    font-size: 1.15rem
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px
+}
+
+.stats div {
+    background: var(--mint);
+    border-left: 5px solid var(--teal);
+    padding: 14px
+}
+
+.stats b {
+    display: block;
+    font-size: 2.2rem;
+    line-height: 1.1
+}
+
+.scroll {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--line)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th,
+td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle
+}
+
+th {
+    background: var(--mint);
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px
+}
+
+.card button,
+.card h1,
+.card .msg {
+    grid-column: 1/-1
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: .9rem;
+    font-weight: 600
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #98b0ac;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 3px;
+    width: 100%
+}
+
+td input,
+td select {
+    padding: 5px
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 1px
+}
+
+button {
+    font: inherit;
+    background: var(--teal);
+    color: #fff;
+    border: 0;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 3px
+}
+
+button:hover {
+    background: #0a4644
+}
+
+button.link {
+    background: none;
+    color: var(--teal);
+    padding: 0 6px;
+    text-decoration: underline
+}
+
+.inline {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center
+}
+
+.inline input {
+    width: 130px
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    max-width: 460px
+}
+
+.msg {
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-left: 5px solid
+}
+
+.ok {
+    background: #e4f3e9;
+    border-color: var(--ok)
+}
+
+.err {
+    background: #fbe9e4;
+    border-color: var(--warn)
+}
+
+input.bad {
+    border-color: var(--warn);
+    background: #fff6f4
+}
+
+body.login {
+    display: grid;
+    place-items: center;
+    padding: 16px
+}
+
+body.login .card {
+    width: min(380px, 100%);
+    grid-template-columns: 1fr
+}
+
+@media(max-width:720px) {
+    body {
+        flex-direction: column
+    }
+
+    .side {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 8px
+    }
+
+    .brand {
+        display: none
+    }
+
+    .who {
+        display: none
+    }
+
+    .side a {
+        padding: 8px 12px
+    }
+
+    main {
+        padding: 16px
+    }
+}
